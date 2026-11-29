@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/ingreso.js" defer></script>
+</head>
+<body>
+  <main class="ingreso">
+    <section class="ingreso__caja" aria-labelledby="titulo">
+      <p class="ingreso__marca">Pan<span>Control</span> Pro</p>
+      <h1 class="titulo" id="titulo">Ingreso al sistema</h1>
+      <p class="ingreso__sub">RF-01 · El sistema debe autenticar al personal con usuario y contraseña (HU-01).</p>
+
+      <p class="mensaje oculto" id="mensaje" role="alert"></p>
+      <noscript><p class="mensaje mensaje--error">Este sistema necesita JavaScript. Abra el archivo index.html con doble clic en Chrome o Edge (no en un visor de vista previa).</p></noscript>
+
+      <form id="form-ingreso" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" aria-describedby="usuario-error">
+          <p class="campo__error" id="usuario-error"></p>
+        </div>
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <input id="clave" name="clave" type="password" autocomplete="current-password" aria-describedby="clave-error">
+          <p class="campo__error" id="clave-error"></p>
+        </div>
+        <button type="submit" class="btn btn--principal">Ingresar</button>
+      </form>
+
+      <details class="ingreso__ayuda">
+        <summary>Usuarios de prueba (datos ficticios)</summary>
+        <table class="tabla">
+          <thead><tr><th>Usuario</th><th>Contraseña</th><th>Rol</th></tr></thead>
+          <tbody>
+            <tr><td>admin</td><td>admin123</td><td>Administrador</td></tr>
+            <tr><td>jefe</td><td>jefe123</td><td>Jefe de producción</td></tr>
+            <tr><td>almacen</td><td>almacen123</td><td>Almacenista</td></tr>
+            <tr><td>contador</td><td>conta123</td><td>Contador</td></tr>
+          </tbody>
+        </table>
+        <p><button type="button" class="btn btn--secundario btn--pequeno" id="btn-restablecer">Restablecer datos de ejemplo</button></p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
