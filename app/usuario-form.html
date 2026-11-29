@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo usuario · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/usuario-form.js" defer></script>
+</head>
+<body data-pantalla="usuario-form" data-seccion="usuarios">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Nuevo usuario</h1>
+      <p class="rf">RF-18 · El sistema debe registrar usuarios con rol y contraseña de mínimo 6 caracteres (HU-11).</p>
+      <p class="mensaje oculto" id="mensaje" role="status"></p>
+      <section class="panel">
+        <form class="formulario" id="form-usuario" novalidate>
+          <div class="rejilla">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" aria-describedby="nombre-error" maxlength="60">
+            <p class="campo__error" id="nombre-error"></p>
+          </div>
+          <div class="campo">
+            <label for="usuario">Usuario (para ingresar)</label>
+            <input id="usuario" name="usuario" type="text" aria-describedby="usuario-error" maxlength="20" autocomplete="off">
+            <p class="campo__error" id="usuario-error"></p>
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <input id="clave" name="clave" type="password" aria-describedby="clave-error" autocomplete="new-password">
+            <p class="campo__error" id="clave-error"></p>
+          </div>
+          <div class="campo">
+            <label for="confirmar">Confirmar contraseña</label>
+            <input id="confirmar" name="confirmar" type="password" aria-describedby="confirmar-error" autocomplete="new-password">
+            <p class="campo__error" id="confirmar-error"></p>
+          </div>
+          <div class="campo">
+            <label for="rol">Rol</label>
+            <select id="rol" name="rol" aria-describedby="rol-error"><option value="">Seleccione…</option><option value="administrador">Administrador</option><option value="jefe">Jefe de producción</option><option value="almacenista">Almacenista</option><option value="contador">Contador</option><option value="lectura">Solo lectura</option></select>
+            <p class="campo__error" id="rol-error"></p>
+          </div>
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" aria-describedby="estado-error"><option>Activo</option><option>Inactivo</option></select>
+            <p class="campo__error" id="estado-error"></p>
+          </div>
+          </div>
+          <section class="panel">
+            <h2 class="panel__titulo">Pantallas que podrá usar este rol</h2>
+            <p class="fila-demo" id="permisos-rol" aria-live="polite">Elija un rol para ver sus permisos.</p>
+          </section>
+          <div class="acciones">
+            <a class="btn btn--secundario" href="usuarios.html">Cancelar</a>
+            <button type="submit" class="btn btn--principal">Guardar usuario</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>

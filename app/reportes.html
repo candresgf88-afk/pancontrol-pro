@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/reportes.js" defer></script>
+</head>
+<body data-pantalla="reportes" data-seccion="reportes">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Reportes</h1>
+      <p class="rf">RF-19 · El sistema debe mostrar el valor del inventario, el consumo por categoría y los 5 insumos de mayor rotación (HU-12).</p>
+      <section class="tarjetas" aria-label="Totales">
+        <article class="tarjeta tarjeta--ok"><span class="tarjeta__valor" id="rep-valor">$0</span><span class="tarjeta__texto">Valor estimado del inventario</span></article>
+        <article class="tarjeta"><span class="tarjeta__valor" id="rep-entradas">$0</span><span class="tarjeta__texto">Compras registradas</span></article>
+        <article class="tarjeta tarjeta--aviso"><span class="tarjeta__valor" id="rep-salidas">0</span><span class="tarjeta__texto">Salidas registradas</span></article>
+      </section>
+      <div class="columnas">
+        <section class="panel">
+          <h2 class="panel__titulo">Consumo por categoría (cantidad de salidas)</h2>
+          <div id="consumo-categorias"></div>
+        </section>
+        <section class="panel">
+          <h2 class="panel__titulo">Top 5 · mayor rotación</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Insumos de mayor rotación">
+          <thead><tr><th class="numero">Puesto</th><th>Insumo</th><th class="numero">Salidas</th><th>Unidad</th></tr></thead>
+          <tbody id="tabla-top"></tbody>
+        </table>
+      </div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2 class="panel__titulo">Valor del inventario por insumo</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Valor del inventario por insumo">
+          <thead><tr><th>Código</th><th>Insumo</th><th class="numero">Stock</th><th class="numero">Precio unitario</th><th class="numero">Valor total</th></tr></thead>
+          <tbody id="tabla-valor"></tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>

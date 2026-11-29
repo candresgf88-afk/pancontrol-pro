@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo producto · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/producto-form.js" defer></script>
+</head>
+<body data-pantalla="producto-form" data-seccion="productos">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Nuevo producto</h1>
+      <p class="rf">RF-16 · El sistema debe registrar productos terminados con los insumos que consumen (HU-10).</p>
+      <p class="mensaje oculto" id="mensaje" role="status"></p>
+      <section class="panel">
+        <form class="formulario" id="form-producto" novalidate>
+          <div class="rejilla">
+          <div class="campo">
+            <label for="codigo">Código</label>
+            <input id="codigo" name="codigo" type="text" aria-describedby="codigo-error" placeholder="PRD-07" maxlength="10">
+            <p class="campo__error" id="codigo-error"></p>
+          </div>
+          <div class="campo">
+            <label for="nombre">Nombre del producto</label>
+            <input id="nombre" name="nombre" type="text" aria-describedby="nombre-error" maxlength="60">
+            <p class="campo__error" id="nombre-error"></p>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" aria-describedby="categoria-error"><option value="">Seleccione…</option><option value="Pan">Pan</option><option value="Bollería">Bollería</option><option value="Pastelería">Pastelería</option><option value="Galletas">Galletas</option></select>
+            <p class="campo__error" id="categoria-error"></p>
+          </div>
+          <div class="campo">
+            <label for="icono">Ícono</label>
+            <select id="icono" name="icono" aria-describedby="icono-error"><option value="🍞">🍞</option><option value="🥖">🥖</option><option value="🥐">🥐</option><option value="🥯">🥯</option><option value="🎂">🎂</option><option value="🍰">🍰</option><option value="🍪">🍪</option><option value="🧁">🧁</option></select>
+            <p class="campo__error" id="icono-error"></p>
+          </div>
+          <div class="campo">
+            <label for="costo">Costo de producción (COP)</label>
+            <input id="costo" name="costo" type="number" aria-describedby="costo-error" min="0" step="1">
+            <p class="campo__error" id="costo-error"></p>
+          </div>
+          <div class="campo">
+            <label for="precio">Precio de venta (COP)</label>
+            <input id="precio" name="precio" type="number" aria-describedby="precio-error" min="0" step="1">
+            <p class="campo__error" id="precio-error"></p>
+          </div>
+          </div>
+          <fieldset class="campo">
+            <legend class="campo__ayuda">Insumos que consume (elija al menos uno)</legend>
+            <div class="casillas" id="casillas-insumos"></div>
+            <p class="campo__error" id="insumos-error"></p>
+          </fieldset>
+          <p class="campo__ayuda" id="ayuda-margen" aria-live="polite"></p>
+          <div class="acciones">
+            <a class="btn btn--secundario" href="productos.html">Cancelar</a>
+            <button type="submit" class="btn btn--principal">Guardar producto</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>

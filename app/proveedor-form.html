@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo proveedor · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/proveedor-form.js" defer></script>
+</head>
+<body data-pantalla="proveedor-form" data-seccion="proveedores">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Nuevo proveedor</h1>
+      <p class="rf">RF-14 · El sistema debe registrar proveedores validando correo y teléfono (HU-09).</p>
+      <p class="mensaje oculto" id="mensaje" role="status"></p>
+      <section class="panel">
+        <form class="formulario" id="form-proveedor" novalidate>
+          <div class="rejilla">
+          <div class="campo">
+            <label for="empresa">Empresa</label>
+            <input id="empresa" name="empresa" type="text" aria-describedby="empresa-error" maxlength="60">
+            <p class="campo__error" id="empresa-error"></p>
+          </div>
+          <div class="campo">
+            <label for="contacto">Persona de contacto</label>
+            <input id="contacto" name="contacto" type="text" aria-describedby="contacto-error" maxlength="60">
+            <p class="campo__error" id="contacto-error"></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" aria-describedby="telefono-error" placeholder="10 dígitos" maxlength="10">
+            <p class="campo__error" id="telefono-error"></p>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" aria-describedby="correo-error" placeholder="nombre@empresa.com">
+            <p class="campo__error" id="correo-error"></p>
+          </div>
+          <div class="campo rejilla__completo">
+            <label for="direccion">Dirección</label>
+            <input id="direccion" name="direccion" type="text" aria-describedby="direccion-error" maxlength="80">
+            <p class="campo__error" id="direccion-error"></p>
+          </div>
+          <div class="campo rejilla__completo">
+            <label for="productos">Productos que suministra</label>
+            <input id="productos" name="productos" type="text" aria-describedby="productos-error" placeholder="Ej.: Harinas, levaduras" maxlength="80">
+            <p class="campo__error" id="productos-error"></p>
+          </div>
+          </div>
+          <div class="acciones">
+            <a class="btn btn--secundario" href="proveedores.html">Cancelar</a>
+            <button type="submit" class="btn btn--principal">Guardar proveedor</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>
