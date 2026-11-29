@@ -28,6 +28,15 @@ Andres Gaona Florez · Ficha 3389056 · Tecnología en Análisis y Desarrollo de
 4. Si un usuario aparece inactivo, abrir "Usuarios de prueba" en la pantalla de ingreso y pulsar
    "Restablecer datos de ejemplo".
 
+### Versión en un solo archivo
+Para compartir la app sin carpetas, se puede generar un único HTML con Node.js:
+
+```bash
+node empaquetar.js
+```
+
+Crea `PanControlPro_app_completa.html` (no se versiona; se adjunta en cada release).
+
 ## Estructura
 - `app/` interfaces finales: 16 pantallas, `styles.css`, `plantilla.html`, `componentes.html` y `js/`.
 - `prototipo/` mockups navegables en escala de grises.
