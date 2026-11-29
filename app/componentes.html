@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de componentes · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="encabezado">
+      <a class="marca" href="index.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual">Guía de componentes y estilos</p>
+    </header>
+
+    <nav class="menu" aria-label="Menú (muestra)">
+      <ul>
+        <li class="menu__grupo">Menú · .menu</li>
+        <li><a class="menu__enlace activo" aria-current="page" href="componentes.html">Enlace activo</a></li>
+        <li><a class="menu__enlace" href="componentes.html">Enlace normal</a></li>
+        <li><a class="menu__enlace" href="index.html">Ir al ingreso</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido">
+      <h1 class="titulo">Guía de componentes y estilos</h1>
+      <p class="rf">Todo lo que se ve aquí sale de styles.css. Las pantallas solo usan estas clases (docs/componentes.md).</p>
+
+      <div class="columnas">
+        <section class="panel">
+          <h2 class="panel__titulo">Colores · variables en :root</h2>
+          <div class="muestras">
+            <div class="muestra"><div class="muestra__color muestra__color--primario-oscuro"></div>--primario-oscuro</div>
+            <div class="muestra"><div class="muestra__color muestra__color--primario"></div>--primario</div>
+            <div class="muestra"><div class="muestra__color muestra__color--acento"></div>--acento</div>
+            <div class="muestra"><div class="muestra__color muestra__color--fondo"></div>--fondo</div>
+            <div class="muestra"><div class="muestra__color muestra__color--ok"></div>--ok</div>
+            <div class="muestra"><div class="muestra__color muestra__color--aviso"></div>--aviso</div>
+            <div class="muestra"><div class="muestra__color muestra__color--alerta"></div>--alerta</div>
+            <div class="muestra"><div class="muestra__color muestra__color--info"></div>--info</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__titulo">Botones · .btn</h2>
+          <p class="fila-demo">
+            <button type="button" class="btn btn--principal">Principal</button>
+            <button type="button" class="btn btn--secundario">Secundario</button>
+            <button type="button" class="btn btn--peligro">Peligro</button>
+            <button type="button" class="btn btn--principal" disabled>Deshabilitado</button>
+            <button type="button" class="btn btn--secundario btn--pequeno">Pequeño</button>
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__titulo">Estados · .estado</h2>
+          <p class="fila-demo">
+            <span class="estado estado--ok">Disponible</span>
+            <span class="estado estado--bajo">Stock bajo</span>
+            <span class="estado estado--agotado">Agotado</span>
+            <span class="estado estado--entrada">Entrada</span>
+            <span class="estado estado--salida">Salida</span>
+            <span class="estado estado--inactivo">Inactivo</span>
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__titulo">Tarjeta indicador · .tarjeta</h2>
+          <div class="tarjetas">
+            <article class="tarjeta"><span class="tarjeta__valor">12</span><span class="tarjeta__texto">Insumos</span></article>
+            <article class="tarjeta tarjeta--alerta"><span class="tarjeta__valor">4</span><span class="tarjeta__texto">En alerta</span></article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__titulo">Campo de formulario · .campo</h2>
+          <div class="campo">
+            <label for="demo-normal">Nombre del insumo</label>
+            <input id="demo-normal" type="text" placeholder="Ej.: Harina de maíz">
+            <p class="campo__error"></p>
+          </div>
+          <div class="campo invalido">
+            <label for="demo-error">Cantidad (con error)</label>
+            <input id="demo-error" type="number" value="0" aria-invalid="true" aria-describedby="demo-error-msg">
+            <p class="campo__error" id="demo-error-msg">La cantidad debe ser mayor que 0</p>
+          </div>
+          <div class="campo">
+            <label for="demo-select">Categoría</label>
+            <select id="demo-select"><option>Harinas</option><option>Lácteos</option></select>
+            <p class="campo__ayuda">Texto de ayuda · .campo__ayuda</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__titulo">Mensajes · .mensaje</h2>
+          <p class="mensaje mensaje--exito" role="status">Entrada registrada correctamente.</p>
+          <p class="mensaje mensaje--error" role="status">Usuario o contraseña incorrectos.</p>
+          <h2 class="panel__titulo">Barra · .barra</h2>
+          <div class="barra-fila"><span>Harinas</span><div class="barra"><div class="barra__relleno barra__relleno--demo"></div></div><span>3 salidas</span></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel__titulo">Tabla · .tabla</h2>
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead><tr><th>Código</th><th>Insumo</th><th class="numero">Stock</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>INS-001</td><td>Harina de trigo</td><td class="numero">180 Kg</td><td><span class="estado estado--ok">Disponible</span></td></tr>
+              <tr><td>INS-004</td><td>Panela</td><td class="numero">0 Kg</td><td><span class="estado estado--agotado">Agotado</span></td></tr>
+              <tr class="tabla__vacia"><td colspan="4">Fila vacía · .tabla__vacia</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__titulo">Tarjeta de producto · .producto</h2>
+        <div class="productos">
+          <article class="producto">
+            <span class="producto__icono" aria-hidden="true">🥐</span>
+            <h3 class="producto__nombre">Croissant</h3>
+            <span class="estado estado--entrada">Bollería</span>
+            <dl class="producto__datos"><dt>Costo</dt><dd>$ 1.300</dd><dt>Precio</dt><dd>$ 3.500</dd></dl>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Guía de componentes</footer>
+  </div>
+</body>
+</html>
