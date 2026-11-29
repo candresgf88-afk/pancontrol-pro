@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+vendor/
+
+# Credenciales y configuración local
+.env
+*.local
+
+# Archivos generados
+dist/
+build/
+*.log
+# Aplicación empaquetada en un solo archivo: se genera con `node empaquetar.js`
+# y se publica como adjunto del release, no dentro del historial.
+PanControlPro_app_completa.html
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
