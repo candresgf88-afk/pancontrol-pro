@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar salida · Prototipo PanControl Pro</title>
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+  <p class="aviso-proto">PROTOTIPO DE BAJA FIDELIDAD · escala de grises</p>
+  <div class="marco">
+    <nav class="lateral" aria-label="Menú principal">
+      <div class="logo">[ LOGO ]<br>PanControl Pro</div>
+      <a href="inicio.html">Inicio</a>
+      <a href="insumos.html">Insumos</a>
+      <a href="entradas.html">Entradas</a>
+      <a href="salidas.html" class="activo">Salidas</a>
+      <a href="historial.html">Historial</a>
+      <a href="alertas.html">Alertas</a>
+      <a href="proveedores.html">Proveedores</a>
+      <a href="productos.html">Productos</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="index.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+      <h1>Registrar salida</h1>
+      <p class="rf">RF-09 · HU-06</p>
+      <form class="bloque">
+        <div class="rejilla">
+          <div><label for="i">Insumo</label><div class="campo" id="i">▾</div></div>
+          <div><label for="c">Cantidad</label><div class="campo" id="c">...</div></div>
+          <div><label for="m">Motivo</label><div class="campo" id="m">▾</div></div>
+          <div><label for="f">Fecha</label><div class="campo" id="f">...</div></div>
+          <div><label for="o">Observaciones</label><div class="campo" id="o">...</div></div>
+        </div>
+        <p class="fila"><a class="btn" href="salidas.html">Cancelar</a> <a class="btn principal" href="salidas.html">Guardar</a></p>
+      </form>
+      <div class="bloque"><h2>Salidas recientes</h2>
+      <table>
+        <thead><tr><th>Fecha</th><th>Insumo</th><th>Cantidad</th><th>Motivo</th><th>Stock restante</th></tr></thead>
+        <tbody>
+          <tr><td>aaaa-mm-dd</td><td>xxxxx</td><td>00</td><td>Producción</td><td>00</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

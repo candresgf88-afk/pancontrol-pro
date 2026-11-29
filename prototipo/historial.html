@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de movimientos · Prototipo PanControl Pro</title>
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+  <p class="aviso-proto">PROTOTIPO DE BAJA FIDELIDAD · escala de grises</p>
+  <div class="marco">
+    <nav class="lateral" aria-label="Menú principal">
+      <div class="logo">[ LOGO ]<br>PanControl Pro</div>
+      <a href="inicio.html">Inicio</a>
+      <a href="insumos.html">Insumos</a>
+      <a href="entradas.html">Entradas</a>
+      <a href="salidas.html">Salidas</a>
+      <a href="historial.html" class="activo">Historial</a>
+      <a href="alertas.html">Alertas</a>
+      <a href="proveedores.html">Proveedores</a>
+      <a href="productos.html">Productos</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="index.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+      <h1>Historial de movimientos</h1>
+      <p class="rf">RF-10 · RF-11 · HU-08</p>
+      <div class="fila"><div class="campo">Tipo ▾</div><div class="campo">Desde</div><div class="campo">Hasta</div><a class="btn" href="historial.html">Exportar CSV</a></div>
+      <table>
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Insumo</th><th>Cantidad</th><th>Detalle</th><th>Usuario</th></tr></thead>
+        <tbody>
+          <tr><td>aaaa-mm-dd</td><td>Entrada</td><td>xxxxx</td><td>00</td><td>...</td><td>xxxx</td></tr>
+          <tr><td>aaaa-mm-dd</td><td>Salida</td><td>xxxxx</td><td>00</td><td>...</td><td>xxxx</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

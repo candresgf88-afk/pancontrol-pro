@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo / editar insumo · Prototipo PanControl Pro</title>
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+  <p class="aviso-proto">PROTOTIPO DE BAJA FIDELIDAD · escala de grises</p>
+  <div class="marco">
+    <nav class="lateral" aria-label="Menú principal">
+      <div class="logo">[ LOGO ]<br>PanControl Pro</div>
+      <a href="inicio.html">Inicio</a>
+      <a href="insumos.html" class="activo">Insumos</a>
+      <a href="entradas.html">Entradas</a>
+      <a href="salidas.html">Salidas</a>
+      <a href="historial.html">Historial</a>
+      <a href="alertas.html">Alertas</a>
+      <a href="proveedores.html">Proveedores</a>
+      <a href="productos.html">Productos</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="index.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+      <h1>Nuevo / editar insumo</h1>
+      <p class="rf">RF-06 · HU-04</p>
+      <form class="bloque">
+        <div class="rejilla">
+          <div><label for="c">Código</label><div class="campo" id="c">...</div></div>
+          <div><label for="n">Nombre</label><div class="campo" id="n">...</div></div>
+          <div><label for="cat">Categoría</label><div class="campo" id="cat">▾</div></div>
+          <div><label for="u">Unidad</label><div class="campo" id="u">▾</div></div>
+          <div><label for="s">Stock inicial</label><div class="campo" id="s">...</div></div>
+          <div><label for="min">Stock mínimo</label><div class="campo" id="min">...</div></div>
+          <div><label for="max">Stock máximo</label><div class="campo" id="max">...</div></div>
+          <div><label for="p">Proveedor</label><div class="campo" id="p">▾</div></div>
+          <div><label for="pr">Precio unitario</label><div class="campo" id="pr">...</div></div>
+        </div>
+        <p class="fila"><a class="btn" href="insumos.html">Cancelar</a> <a class="btn principal" href="insumos.html">Guardar</a></p>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

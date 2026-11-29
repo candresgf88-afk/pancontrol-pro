@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo usuario · Prototipo PanControl Pro</title>
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+  <p class="aviso-proto">PROTOTIPO DE BAJA FIDELIDAD · escala de grises</p>
+  <div class="marco">
+    <nav class="lateral" aria-label="Menú principal">
+      <div class="logo">[ LOGO ]<br>PanControl Pro</div>
+      <a href="inicio.html">Inicio</a>
+      <a href="insumos.html">Insumos</a>
+      <a href="entradas.html">Entradas</a>
+      <a href="salidas.html">Salidas</a>
+      <a href="historial.html">Historial</a>
+      <a href="alertas.html">Alertas</a>
+      <a href="proveedores.html">Proveedores</a>
+      <a href="productos.html">Productos</a>
+      <a href="usuarios.html" class="activo">Usuarios</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="index.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+      <h1>Nuevo usuario</h1>
+      <p class="rf">RF-18 · HU-11</p>
+      <form class="bloque">
+        <div class="rejilla">
+          <div><label for="n">Nombre completo</label><div class="campo" id="n">...</div></div>
+          <div><label for="u">Usuario</label><div class="campo" id="u">...</div></div>
+          <div><label for="c">Contraseña</label><div class="campo" id="c">...</div></div>
+          <div><label for="r">Rol</label><div class="campo" id="r">▾</div></div>
+          <div><label for="e">Estado</label><div class="campo" id="e">▾</div></div>
+          <div><label for="p">Permisos del rol</label><div class="campo" id="p">[lista]</div></div>
+        </div>
+        <p class="fila"><a class="btn" href="usuarios.html">Cancelar</a> <a class="btn principal" href="usuarios.html">Guardar</a></p>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
