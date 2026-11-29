@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alertas de stock · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/alertas.js" defer></script>
+</head>
+<body data-pantalla="alertas" data-seccion="alertas">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Alertas de stock</h1>
+      <p class="rf">RF-12 · El sistema debe listar los insumos con stock bajo o agotado y la cantidad sugerida a pedir (HU-07).</p>
+      <section class="tarjetas" aria-label="Resumen de alertas">
+        <article class="tarjeta tarjeta--aviso"><span class="tarjeta__valor" id="ind-bajo">0</span><span class="tarjeta__texto">Con stock bajo</span></article>
+        <article class="tarjeta tarjeta--alerta"><span class="tarjeta__valor" id="ind-agotado">0</span><span class="tarjeta__texto">Agotados</span></article>
+        <article class="tarjeta"><span class="tarjeta__valor" id="ind-costo">$0</span><span class="tarjeta__texto">Costo estimado del pedido sugerido</span></article>
+      </section>
+      <section class="panel">
+        <h2 class="panel__titulo">Insumos por pedir</h2>
+        <p class="campo__ayuda">Cantidad sugerida = stock máximo − stock actual.</p>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Insumos con stock bajo o agotado">
+          <thead><tr><th>Insumo</th><th class="numero">Stock</th><th class="numero">Mínimo</th><th>Estado</th><th>Proveedor</th><th>Teléfono</th><th class="numero">Sugerido</th><th>Acción</th></tr></thead>
+          <tbody id="tabla-alertas"></tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>

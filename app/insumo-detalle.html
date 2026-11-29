@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del insumo · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/insumo-detalle.js" defer></script>
+</head>
+<body data-pantalla="insumo-detalle" data-seccion="insumos">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Detalle del insumo</h1>
+      <p class="rf">RF-07 · El sistema debe mostrar el detalle de un insumo con sus movimientos (HU-03).</p>
+      <p class="rf" id="subtitulo"></p>
+      <section class="tarjetas" aria-label="Datos del insumo">
+        <article class="tarjeta"><span class="tarjeta__valor" id="det-stock">0</span><span class="tarjeta__texto">Stock actual</span></article>
+        <article class="tarjeta tarjeta--aviso"><span class="tarjeta__valor" id="det-minimo">0</span><span class="tarjeta__texto">Mínimo / máximo</span></article>
+        <article class="tarjeta tarjeta--ok"><span class="tarjeta__valor" id="det-valor">$0</span><span class="tarjeta__texto">Valor en bodega</span></article>
+      </section>
+      <section class="panel">
+        <h2 class="panel__titulo">Nivel de stock</h2>
+        <div class="barra-fila"><span id="det-estado"></span><div class="barra" role="img" id="det-barra-texto"><div class="barra__relleno" id="det-barra"></div></div><span id="det-porcentaje"></span></div>
+        <dl class="producto__datos" id="det-datos"></dl>
+      </section>
+      <section class="panel">
+        <h2 class="panel__titulo">Movimientos del insumo</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Movimientos del insumo">
+          <thead><tr><th>Fecha</th><th>Tipo</th><th class="numero">Cantidad</th><th>Detalle</th><th>Usuario</th></tr></thead>
+          <tbody id="tabla-movimientos"></tbody>
+        </table>
+      </div>
+      </section>
+      <p class="acciones">
+        <a class="btn btn--secundario" href="insumos.html">Volver a insumos</a>
+        <a class="btn btn--principal" id="btn-editar" href="insumo-form.html" data-requiere="insumo-form">Editar insumo</a>
+      </p>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del día · PanControl Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/datos.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+</head>
+<body data-pantalla="inicio" data-seccion="inicio">
+  <div class="app">
+    <header class="encabezado">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+      <a class="marca" href="inicio.html">Pan<span>Control</span> Pro</a>
+      <p class="usuario-actual" id="usuario-actual"></p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li class="menu__grupo">Principal</li>
+        <li><a class="menu__enlace" data-pantalla="inicio" href="inicio.html">Inicio</a></li>
+        <li><a class="menu__enlace" data-pantalla="alertas" href="alertas.html">Alertas de stock</a></li>
+        <li class="menu__grupo">Inventario</li>
+        <li><a class="menu__enlace" data-pantalla="insumos" href="insumos.html">Insumos</a></li>
+        <li><a class="menu__enlace" data-pantalla="productos" href="productos.html">Productos</a></li>
+        <li class="menu__grupo">Movimientos</li>
+        <li><a class="menu__enlace" data-pantalla="entradas" href="entradas.html">Entradas</a></li>
+        <li><a class="menu__enlace" data-pantalla="salidas" href="salidas.html">Salidas</a></li>
+        <li><a class="menu__enlace" data-pantalla="historial" href="historial.html">Historial</a></li>
+        <li class="menu__grupo">Gestión</li>
+        <li><a class="menu__enlace" data-pantalla="proveedores" href="proveedores.html">Proveedores</a></li>
+        <li><a class="menu__enlace" data-pantalla="usuarios" href="usuarios.html">Usuarios</a></li>
+        <li><a class="menu__enlace" data-pantalla="reportes" href="reportes.html">Reportes</a></li>
+        <li class="menu__grupo">Sesión</li>
+        <li><a class="menu__enlace" id="cerrar-sesion" href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <h1 class="titulo" id="titulo">Panel del día</h1>
+      <p class="rf">RF-03 · El sistema debe mostrar un panel con indicadores del día y los últimos movimientos (HU-02).</p>
+      <p class="mensaje oculto" id="mensaje" role="status"></p>
+      <section class="tarjetas" aria-label="Indicadores del día">
+        <article class="tarjeta"><span class="tarjeta__valor" id="ind-insumos">0</span><span class="tarjeta__texto">Insumos en catálogo</span></article>
+        <article class="tarjeta tarjeta--alerta"><span class="tarjeta__valor" id="ind-alertas">0</span><span class="tarjeta__texto">Insumos en alerta</span></article>
+        <article class="tarjeta tarjeta--ok"><span class="tarjeta__valor" id="ind-entradas">0</span><span class="tarjeta__texto">Entradas de hoy</span></article>
+        <article class="tarjeta tarjeta--aviso"><span class="tarjeta__valor" id="ind-salidas">0</span><span class="tarjeta__texto">Salidas de hoy</span></article>
+      </section>
+      <div class="columnas">
+        <section class="panel">
+          <h2 class="panel__titulo">Últimos movimientos</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Últimos movimientos">
+          <thead><tr><th>Fecha</th><th>Tipo</th><th>Insumo</th><th class="numero">Cantidad</th></tr></thead>
+          <tbody id="tabla-recientes"></tbody>
+        </table>
+      </div>
+        </section>
+        <section class="panel">
+          <h2 class="panel__titulo">Requieren atención</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" aria-label="Insumos que requieren atención">
+          <thead><tr><th>Insumo</th><th class="numero">Stock</th><th>Estado</th></tr></thead>
+          <tbody id="tabla-atencion"></tbody>
+        </table>
+      </div>
+          <p class="acciones"><a class="btn btn--secundario" href="alertas.html">Ver todas las alertas</a></p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2 class="panel__titulo">Accesos rápidos</h2>
+        <p class="fila-demo">
+          <a class="btn btn--principal" href="entradas.html" data-requiere="entradas">Registrar entrada</a>
+          <a class="btn btn--secundario" href="salidas.html" data-requiere="salidas">Registrar salida</a>
+          <a class="btn btn--secundario" href="insumos.html">Consultar insumos</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="pie">PanControl Pro · Sistema de inventario de panadería · Datos ficticios de prueba</footer>
+  </div>
+</body>
+</html>
