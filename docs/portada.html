@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portada y contenido · Evidencia GA6-AA3-AA4 PanControl Pro</title>
+  <style>
+    /* Hoja de impresión de la portada (documento de entrega, no forma parte de la app) */
+    @page { size: letter; margin: 2.5cm 2.5cm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #1A1A2E; }
+    .hoja { height: 22.9cm; display: flex; flex-direction: column; page-break-after: always; }
+    .hoja:last-child { page-break-after: auto; }
+    .portada { text-align: center; justify-content: space-between; }
+    .institucion { font-size: 15pt; font-weight: 700; letter-spacing: 1px; color: #0D1B3E; }
+    .programa { font-size: 12.5pt; margin-top: 8pt; }
+    .linea { width: 60%; height: 3px; background: #C9A84C; margin: 18pt auto 0; }
+    .titulo { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: 1.25; color: #0D1B3E; }
+    .proyecto { font-size: 14pt; margin-top: 16pt; color: #1B3A6B; font-weight: 600; }
+    .descripcion { font-size: 11.5pt; margin-top: 6pt; color: #556070; }
+    .evidencias { font-size: 11pt; margin-top: 22pt; line-height: 1.6; }
+    .datos { font-size: 12pt; line-height: 1.9; }
+    .datos strong { color: #0D1B3E; }
+    .contenido h2 { font-family: Georgia, "Times New Roman", serif; font-size: 22pt; color: #0D1B3E; margin-bottom: 24pt; }
+    .indice { width: 100%; border-collapse: collapse; font-size: 12pt; }
+    .indice th { text-align: left; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; color: #556070; border-bottom: 2px solid #1B3A6B; padding: 0 0 6pt; }
+    .indice th:last-child, .indice td:last-child { text-align: right; width: 60pt; }
+    .indice td { padding: 9pt 0; border-bottom: 1px solid #E2E8F0; }
+    .indice .evidencia { display: block; font-size: 9.5pt; color: #556070; margin-top: 2pt; }
+  </style>
+</head>
+<body>
+  <section class="hoja portada">
+    <div>
+      <p class="institucion">SERVICIO NACIONAL DE APRENDIZAJE · SENA</p>
+      <p class="programa">Tecnología en Análisis y Desarrollo de Software</p>
+      <div class="linea"></div>
+    </div>
+
+    <div>
+      <h1 class="titulo">Del requisito a la interfaz con un agente de codificación</h1>
+      <p class="proyecto">PanControl Pro</p>
+      <p class="descripcion">Sistema de entrada y salida de insumos y control de inventario para una panadería</p>
+      <p class="evidencias">
+        GA6-220501096-AA3-EV01 · AA3-EV02 · AA3-EV03<br>
+        GA6-220501096-AA4-EV01 · AA4-EV02 · AA4-EV03
+      </p>
+    </div>
+
+    <div>
+      <p class="datos"><strong>Aprendiz:</strong> ANDRES GAONA FLOREZ</p>
+      <p class="datos"><strong>Ficha:</strong> 3389056</p>
+      <p class="datos"><strong>Instructor:</strong> MAURICIO FERNANDEZ</p>
+    </div>
+  </section>
+
+  <section class="hoja contenido">
+    <h2>Contenido</h2>
+    <table class="indice">
+      <thead><tr><th>Sección</th><th>Página</th></tr></thead>
+      <tbody>
+        <tr><td>Introducción</td><td class="pagina">3</td></tr>
+        <tr><td>1. Configuración del agente (AGENTS.md)</td><td class="pagina">3</td></tr>
+        <tr><td>2. Historias de usuario</td><td class="pagina">4</td></tr>
+        <tr><td>3. Requisitos funcionales</td><td class="pagina">6</td></tr>
+        <tr><td>4. Herramienta de prototipado<span class="evidencia">Evidencia AA3-EV01</span></td><td class="pagina">8</td></tr>
+        <tr><td>5. Mapa de navegación y mockups<span class="evidencia">Evidencia AA3-EV02</span></td><td class="pagina">10</td></tr>
+        <tr><td>6. Componentes frontend<span class="evidencia">Evidencia AA4-EV02</span></td><td class="pagina">12</td></tr>
+        <tr><td>7. Fundamentos de HTML, CSS y JavaScript<span class="evidencia">Evidencia AA4-EV01</span></td><td class="pagina">16</td></tr>
+        <tr><td>8. Interfaces finales<span class="evidencia">Evidencias AA3-EV03 y AA4-EV03</span></td><td class="pagina">18</td></tr>
+        <tr><td>9. Bitácora del proceso con el agente</td><td class="pagina">29</td></tr>
+        <tr><td>10. Conclusiones y código</td><td class="pagina">31</td></tr>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>
