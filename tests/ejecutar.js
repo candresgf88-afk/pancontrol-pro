@@ -39,6 +39,15 @@ function cargarBuscarUsuario() {
   return vm.runInNewContext(`(${fuente[0].replace('function buscarUsuario', 'function')})`);
 }
 
+// Toma PERMISOS y puede() de app.js (la parte anterior al código que usa el DOM)
+function cargarPermisos() {
+  const fuente = leer('app.js').split('/* ---------- Ayudas de formato')[0];
+  const contexto = {};
+  vm.createContext(contexto);
+  vm.runInContext(`${fuente}\nthis.api = { PERMISOS, puede };`, contexto);
+  return contexto.api;
+}
+
 const pruebas = [];
 const prueba = (mensaje, fn) => pruebas.push({ mensaje, fn });
 
@@ -58,6 +67,23 @@ prueba('login: 4 usuarios validos y credenciales falsas rechazadas', () => {
   assert.strictEqual(buscarUsuario(lista, 'admin', 'incorrecta'), undefined);
   assert.strictEqual(buscarUsuario(lista, 'admin', 'ADMIN123'), undefined, 'la clave distingue mayúsculas');
   assert.strictEqual(buscarUsuario(lista, 'fantasma', 'admin123'), undefined);
+});
+
+prueba('permisos: cada rol solo abre las pantallas que le corresponden (RF-20)', () => {
+  const { PERMISOS, puede } = cargarPermisos();
+  const roles = ['administrador', 'jefe', 'almacenista', 'contador', 'lectura'];
+  assert.deepStrictEqual(Object.keys(PERMISOS), roles);
+  for (const rol of roles) assert.ok(puede(rol, 'inicio'), `${rol} debe ver el inicio`);
+  assert.ok(puede('administrador', 'usuarios'));
+  for (const rol of roles.slice(1)) assert.ok(!puede(rol, 'usuarios'), `${rol} no debe gestionar usuarios`);
+  assert.ok(puede('almacenista', 'entradas') && puede('almacenista', 'salidas'));
+  assert.ok(puede('jefe', 'salidas') && !puede('jefe', 'entradas'));
+  for (const rol of ['contador', 'lectura']) {
+    assert.ok(puede(rol, 'reportes'), `${rol} ve reportes`);
+    assert.ok(!puede(rol, 'entradas') && !puede(rol, 'salidas'), `${rol} no registra movimientos`);
+    assert.ok(!puede(rol, 'insumo-form'), `${rol} no edita insumos`);
+  }
+  assert.ok(!puede('rol-inexistente', 'inicio'));
 });
 
 // ---- Ejecución ----
