@@ -37,6 +37,20 @@ node empaquetar.js
 
 Crea `PanControlPro_app_completa.html` (no se versiona; se adjunta en cada release).
 
+## Pruebas
+Las pruebas automáticas usan solo Node.js (módulo `node:assert`), sin instalar nada:
+
+```bash
+node tests/ejecutar.js
+```
+
+Cargan el código real de `app/js/` con un `localStorage`/`sessionStorage` simulado y comprueban:
+- el ingreso de los 4 usuarios de ejemplo (aunque se escriban en mayúsculas) y el rechazo de claves falsas,
+- los permisos por rol (RF-20),
+- la integridad de los datos de ejemplo.
+
+Cada prueba aprobada muestra `✔`; si alguna falla, el comando termina con código 1.
+
 ## Estructura
 - `app/` interfaces finales: 16 pantallas, `styles.css`, `plantilla.html`, `componentes.html` y `js/`.
 - `prototipo/` mockups navegables en escala de grises.
