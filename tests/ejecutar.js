@@ -86,6 +86,47 @@ prueba('permisos: cada rol solo abre las pantallas que le corresponden (RF-20)',
   assert.ok(!puede('rol-inexistente', 'inicio'));
 });
 
+prueba('datos: los datos de ejemplo son coherentes entre sí', () => {
+  const d = datosIniciales();
+  const unicos = (lista, campo) => new Set(lista.map(x => x[campo])).size === lista.length;
+  assert.ok(unicos(d.usuarios, 'usuario'), 'usuarios repetidos');
+  assert.ok(unicos(d.insumos, 'codigo'), 'códigos de insumo repetidos');
+  assert.ok(unicos(d.proveedores, 'codigo'), 'códigos de proveedor repetidos');
+  assert.ok(unicos(d.productos, 'codigo'), 'códigos de producto repetidos');
+  assert.ok(unicos(d.movimientos, 'id'), 'ids de movimiento repetidos');
+  const roles = ['administrador', 'jefe', 'almacenista', 'contador', 'lectura'];
+  for (const u of d.usuarios) assert.ok(roles.includes(u.rol), `rol inválido: ${u.rol}`);
+  const insumos = new Set(d.insumos.map(i => i.codigo));
+  const proveedores = new Set(d.proveedores.map(p => p.codigo));
+  for (const i of d.insumos) {
+    assert.ok(proveedores.has(i.proveedor), `${i.codigo}: proveedor inexistente`);
+    assert.ok(i.stock >= 0 && i.minimo >= 0 && i.maximo > i.minimo, `${i.codigo}: cantidades inválidas`);
+    assert.ok(i.precio > 0, `${i.codigo}: precio inválido`);
+  }
+  for (const p of d.productos) for (const c of p.insumos) assert.ok(insumos.has(c), `${p.codigo}: insumo ${c} inexistente`);
+  for (const m of d.movimientos) {
+    assert.ok(insumos.has(m.insumo), `movimiento ${m.id}: insumo inexistente`);
+    assert.ok(['Entrada', 'Salida'].includes(m.tipo) && m.cantidad > 0, `movimiento ${m.id}: inválido`);
+    assert.match(m.fecha, /^\d{4}-\d{2}-\d{2}$/);
+    if (m.tipo === 'Entrada') assert.ok(proveedores.has(m.proveedor), `movimiento ${m.id}: proveedor inexistente`);
+  }
+  // Solo datos ficticios
+  for (const p of d.proveedores) assert.match(p.correo, /\.test$/);
+  for (const u of d.usuarios) assert.match(u.nombre, /\(ficticio\)/);
+});
+
+prueba('datos: cargarDatos guarda los datos iniciales y la sesión no guarda la clave', () => {
+  const api = cargarDatosJs();
+  const d = api.cargarDatos();
+  assert.strictEqual(d.usuarios.length, 5);
+  assert.deepStrictEqual(api.cargarDatos(), d, 'la segunda carga lee lo guardado');
+  assert.strictEqual(api.leerSesion(), null);
+  api.guardarSesion({ usuario: 'admin', nombre: 'Ana', rol: 'administrador' });
+  assert.strictEqual(api.leerSesion().rol, 'administrador');
+  api.borrarSesion();
+  assert.strictEqual(api.leerSesion(), null);
+});
+
 // ---- Ejecución ----
 let fallos = 0;
 for (const { mensaje, fn } of pruebas) {
