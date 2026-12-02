@@ -10,6 +10,7 @@
   <script src="js/historial.js" defer></script>
 </head>
 <body data-pantalla="historial" data-seccion="historial">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Historial de movimientos</h1>
       <p class="rf">RF-10 · RF-11 · El sistema debe listar el historial filtrable y exportarlo a CSV (HU-08).</p>
       <section class="panel">
@@ -46,17 +47,17 @@
           <div class="campo">
             <label for="filtro-tipo">Tipo</label>
             <select id="filtro-tipo" name="filtro-tipo" aria-describedby="filtro-tipo-error"><option value="">Todos</option><option>Entrada</option><option>Salida</option></select>
-            <p class="campo__error" id="filtro-tipo-error"></p>
+            <p class="campo__error" role="alert" id="filtro-tipo-error"></p>
           </div>
           <div class="campo">
             <label for="desde">Desde</label>
             <input id="desde" name="desde" type="date" aria-describedby="desde-error">
-            <p class="campo__error" id="desde-error"></p>
+            <p class="campo__error" role="alert" id="desde-error"></p>
           </div>
           <div class="campo">
             <label for="hasta">Hasta</label>
             <input id="hasta" name="hasta" type="date" aria-describedby="hasta-error">
-            <p class="campo__error" id="hasta-error"></p>
+            <p class="campo__error" role="alert" id="hasta-error"></p>
           </div>
           <div class="herramientas__fin">
             <button type="button" class="btn btn--secundario" id="btn-limpiar">Quitar filtros</button>

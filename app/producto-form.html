@@ -10,6 +10,7 @@
   <script src="js/producto-form.js" defer></script>
 </head>
 <body data-pantalla="producto-form" data-seccion="productos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Nuevo producto</h1>
       <p class="rf">RF-16 · El sistema debe registrar productos terminados con los insumos que consumen (HU-10).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -48,38 +49,38 @@
           <div class="campo">
             <label for="codigo">Código</label>
             <input id="codigo" name="codigo" type="text" aria-describedby="codigo-error" placeholder="PRD-07" maxlength="10">
-            <p class="campo__error" id="codigo-error"></p>
+            <p class="campo__error" role="alert" id="codigo-error"></p>
           </div>
           <div class="campo">
             <label for="nombre">Nombre del producto</label>
             <input id="nombre" name="nombre" type="text" aria-describedby="nombre-error" maxlength="60">
-            <p class="campo__error" id="nombre-error"></p>
+            <p class="campo__error" role="alert" id="nombre-error"></p>
           </div>
           <div class="campo">
             <label for="categoria">Categoría</label>
             <select id="categoria" name="categoria" aria-describedby="categoria-error"><option value="">Seleccione…</option><option value="Pan">Pan</option><option value="Bollería">Bollería</option><option value="Pastelería">Pastelería</option><option value="Galletas">Galletas</option></select>
-            <p class="campo__error" id="categoria-error"></p>
+            <p class="campo__error" role="alert" id="categoria-error"></p>
           </div>
           <div class="campo">
             <label for="icono">Ícono</label>
             <select id="icono" name="icono" aria-describedby="icono-error"><option value="🍞">🍞</option><option value="🥖">🥖</option><option value="🥐">🥐</option><option value="🥯">🥯</option><option value="🎂">🎂</option><option value="🍰">🍰</option><option value="🍪">🍪</option><option value="🧁">🧁</option></select>
-            <p class="campo__error" id="icono-error"></p>
+            <p class="campo__error" role="alert" id="icono-error"></p>
           </div>
           <div class="campo">
             <label for="costo">Costo de producción (COP)</label>
             <input id="costo" name="costo" type="number" aria-describedby="costo-error" min="0" step="1">
-            <p class="campo__error" id="costo-error"></p>
+            <p class="campo__error" role="alert" id="costo-error"></p>
           </div>
           <div class="campo">
             <label for="precio">Precio de venta (COP)</label>
             <input id="precio" name="precio" type="number" aria-describedby="precio-error" min="0" step="1">
-            <p class="campo__error" id="precio-error"></p>
+            <p class="campo__error" role="alert" id="precio-error"></p>
           </div>
           </div>
           <fieldset class="campo">
             <legend class="campo__ayuda">Insumos que consume (elija al menos uno)</legend>
             <div class="casillas" id="casillas-insumos"></div>
-            <p class="campo__error" id="insumos-error"></p>
+            <p class="campo__error" role="alert" id="insumos-error"></p>
           </fieldset>
           <p class="campo__ayuda" id="ayuda-margen" aria-live="polite"></p>
           <div class="acciones">

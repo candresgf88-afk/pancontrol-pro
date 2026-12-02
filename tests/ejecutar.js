@@ -127,6 +127,19 @@ prueba('datos: cargarDatos guarda los datos iniciales y la sesión no guarda la 
   assert.strictEqual(api.leerSesion(), null);
 });
 
+prueba('accesibilidad: cada pantalla tiene enlace para saltar y avisos de error con role="alert"', () => {
+  const carpeta = path.join(__dirname, '..', 'app');
+  const pantallas = fs.readdirSync(carpeta).filter(f => f.endsWith('.html'));
+  for (const f of pantallas) {
+    const html = fs.readFileSync(path.join(carpeta, f), 'utf8');
+    assert.match(html, /<a class="saltar" href="#contenido">Saltar al contenido<\/a>/, `${f}: falta el enlace para saltar`);
+    assert.match(html, /<main[^>]*id="contenido"[^>]*tabindex="-1"/, `${f}: el main no recibe el foco`);
+    for (const p of html.match(/<p class="campo__error"[^>]*>/g) || []) {
+      assert.match(p, /role="alert"/, `${f}: aviso de error sin role="alert"`);
+    }
+  }
+});
+
 // ---- Ejecución ----
 let fallos = 0;
 for (const { mensaje, fn } of pruebas) {

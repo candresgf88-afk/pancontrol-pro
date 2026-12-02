@@ -139,6 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const abierto = menu.classList.toggle('abierto');
       botonMenu.setAttribute('aria-expanded', String(abierto));
     });
+    // Accesibilidad: Escape cierra el menú abierto y devuelve el foco al botón
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape' && menu.classList.contains('abierto')) {
+        menu.classList.remove('abierto');
+        botonMenu.setAttribute('aria-expanded', 'false');
+        botonMenu.focus();
+      }
+    });
   }
 
   // RF-02: cerrar sesión

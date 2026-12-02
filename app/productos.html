@@ -10,6 +10,7 @@
   <script src="js/productos.js" defer></script>
 </head>
 <body data-pantalla="productos" data-seccion="productos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Productos terminados</h1>
       <p class="rf">RF-15 · El sistema debe listar los productos con costo, precio y margen, filtrables por categoría (HU-10).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -47,7 +48,7 @@
           <div class="campo">
             <label for="filtro-categoria">Categoría</label>
             <select id="filtro-categoria" name="filtro-categoria" aria-describedby="filtro-categoria-error"><option value="">Todas</option><option value="Pan">Pan</option><option value="Bollería">Bollería</option><option value="Pastelería">Pastelería</option><option value="Galletas">Galletas</option></select>
-            <p class="campo__error" id="filtro-categoria-error"></p>
+            <p class="campo__error" role="alert" id="filtro-categoria-error"></p>
           </div>
           <div class="herramientas__fin">
             <a class="btn btn--principal" href="producto-form.html" data-requiere="producto-form">+ Nuevo producto</a>

@@ -9,7 +9,8 @@
   <script src="js/ingreso.js" defer></script>
 </head>
 <body>
-  <main class="ingreso">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <main class="ingreso" id="contenido" tabindex="-1">
     <section class="ingreso__caja" aria-labelledby="titulo">
       <p class="ingreso__marca">Pan<span>Control</span> Pro</p>
       <h1 class="titulo" id="titulo">Ingreso al sistema</h1>
@@ -22,12 +23,12 @@
         <div class="campo">
           <label for="usuario">Usuario</label>
           <input id="usuario" name="usuario" type="text" autocomplete="username" aria-describedby="usuario-error">
-          <p class="campo__error" id="usuario-error"></p>
+          <p class="campo__error" role="alert" id="usuario-error"></p>
         </div>
         <div class="campo">
           <label for="clave">Contraseña</label>
           <input id="clave" name="clave" type="password" autocomplete="current-password" aria-describedby="clave-error">
-          <p class="campo__error" id="clave-error"></p>
+          <p class="campo__error" role="alert" id="clave-error"></p>
         </div>
         <button type="submit" class="btn btn--principal">Ingresar</button>
       </form>

@@ -10,6 +10,7 @@
   <script src="js/insumos.js" defer></script>
 </head>
 <body data-pantalla="insumos" data-seccion="insumos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Insumos</h1>
       <p class="rf">RF-04 · RF-05 · El sistema debe listar los insumos y permitir buscarlos y filtrarlos (HU-03).</p>
       <section class="panel">
@@ -46,17 +47,17 @@
           <div class="campo">
             <label for="buscar">Buscar</label>
             <input id="buscar" name="buscar" type="search" aria-describedby="buscar-error" placeholder="Nombre o código">
-            <p class="campo__error" id="buscar-error"></p>
+            <p class="campo__error" role="alert" id="buscar-error"></p>
           </div>
           <div class="campo">
             <label for="filtro-categoria">Categoría</label>
             <select id="filtro-categoria" name="filtro-categoria" aria-describedby="filtro-categoria-error"><option value="">Todas</option><option value="Harinas">Harinas</option><option value="Azúcares">Azúcares</option><option value="Grasas">Grasas</option><option value="Lácteos">Lácteos</option><option value="Levaduras">Levaduras</option><option value="Huevos">Huevos</option><option value="Rellenos">Rellenos</option><option value="Empaques">Empaques</option><option value="Aseo">Aseo</option></select>
-            <p class="campo__error" id="filtro-categoria-error"></p>
+            <p class="campo__error" role="alert" id="filtro-categoria-error"></p>
           </div>
           <div class="campo">
             <label for="filtro-estado">Estado</label>
             <select id="filtro-estado" name="filtro-estado" aria-describedby="filtro-estado-error"><option value="">Todos</option><option>Disponible</option><option>Stock bajo</option><option>Agotado</option></select>
-            <p class="campo__error" id="filtro-estado-error"></p>
+            <p class="campo__error" role="alert" id="filtro-estado-error"></p>
           </div>
           <div class="herramientas__fin">
             <a class="btn btn--principal" href="insumo-form.html" data-requiere="insumo-form">+ Nuevo insumo</a>

@@ -10,6 +10,7 @@
   <script src="js/proveedores.js" defer></script>
 </head>
 <body data-pantalla="proveedores" data-seccion="proveedores">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Proveedores</h1>
       <p class="rf">RF-13 · El sistema debe listar y buscar proveedores (HU-09).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -47,7 +48,7 @@
           <div class="campo">
             <label for="buscar">Buscar</label>
             <input id="buscar" name="buscar" type="search" aria-describedby="buscar-error" placeholder="Empresa o contacto">
-            <p class="campo__error" id="buscar-error"></p>
+            <p class="campo__error" role="alert" id="buscar-error"></p>
           </div>
           <div class="herramientas__fin">
             <a class="btn btn--principal" href="proveedor-form.html" data-requiere="proveedor-form">+ Nuevo proveedor</a>

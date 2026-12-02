@@ -10,6 +10,7 @@
   <script src="js/insumo-form.js" defer></script>
 </head>
 <body data-pantalla="insumo-form" data-seccion="insumos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Nuevo insumo</h1>
       <p class="rf">RF-06 · El sistema debe registrar y editar insumos validando obligatorios, código único y mínimo menor que máximo (HU-04).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -48,47 +49,47 @@
           <div class="campo">
             <label for="codigo">Código</label>
             <input id="codigo" name="codigo" type="text" aria-describedby="codigo-error" placeholder="INS-013" maxlength="10">
-            <p class="campo__error" id="codigo-error"></p>
+            <p class="campo__error" role="alert" id="codigo-error"></p>
           </div>
           <div class="campo">
             <label for="nombre">Nombre del insumo</label>
             <input id="nombre" name="nombre" type="text" aria-describedby="nombre-error" placeholder="Ej.: Harina de maíz" maxlength="60">
-            <p class="campo__error" id="nombre-error"></p>
+            <p class="campo__error" role="alert" id="nombre-error"></p>
           </div>
           <div class="campo">
             <label for="categoria">Categoría</label>
             <select id="categoria" name="categoria" aria-describedby="categoria-error"><option value="">Seleccione…</option><option value="Harinas">Harinas</option><option value="Azúcares">Azúcares</option><option value="Grasas">Grasas</option><option value="Lácteos">Lácteos</option><option value="Levaduras">Levaduras</option><option value="Huevos">Huevos</option><option value="Rellenos">Rellenos</option><option value="Empaques">Empaques</option><option value="Aseo">Aseo</option></select>
-            <p class="campo__error" id="categoria-error"></p>
+            <p class="campo__error" role="alert" id="categoria-error"></p>
           </div>
           <div class="campo">
             <label for="unidad">Unidad de medida</label>
             <select id="unidad" name="unidad" aria-describedby="unidad-error"><option value="">Seleccione…</option><option value="Kg">Kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="Unid">Unid</option><option value="Caja">Caja</option><option value="Rollo">Rollo</option></select>
-            <p class="campo__error" id="unidad-error"></p>
+            <p class="campo__error" role="alert" id="unidad-error"></p>
           </div>
           <div class="campo">
             <label for="stock">Stock inicial</label>
             <input id="stock" name="stock" type="number" aria-describedby="stock-error" min="0" step="0.01">
-            <p class="campo__error" id="stock-error"></p>
+            <p class="campo__error" role="alert" id="stock-error"></p>
           </div>
           <div class="campo">
             <label for="precio">Precio unitario (COP)</label>
             <input id="precio" name="precio" type="number" aria-describedby="precio-error" min="0" step="1">
-            <p class="campo__error" id="precio-error"></p>
+            <p class="campo__error" role="alert" id="precio-error"></p>
           </div>
           <div class="campo">
             <label for="minimo">Stock mínimo</label>
             <input id="minimo" name="minimo" type="number" aria-describedby="minimo-error" min="0" step="0.01">
-            <p class="campo__error" id="minimo-error"></p>
+            <p class="campo__error" role="alert" id="minimo-error"></p>
           </div>
           <div class="campo">
             <label for="maximo">Stock máximo</label>
             <input id="maximo" name="maximo" type="number" aria-describedby="maximo-error" min="0" step="0.01">
-            <p class="campo__error" id="maximo-error"></p>
+            <p class="campo__error" role="alert" id="maximo-error"></p>
           </div>
           <div class="campo rejilla__completo">
             <label for="proveedor">Proveedor</label>
             <select id="proveedor" name="proveedor" aria-describedby="proveedor-error"><option value="">Seleccione…</option></select>
-            <p class="campo__error" id="proveedor-error"></p>
+            <p class="campo__error" role="alert" id="proveedor-error"></p>
           </div>
           </div>
           <div class="acciones">
