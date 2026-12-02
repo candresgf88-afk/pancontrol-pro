@@ -57,7 +57,7 @@ form.addEventListener('submit', evento => {
     [cantidad, !(Number(cantidad.value) > 0) ? 'La cantidad debe ser mayor que 0' : ''],
     [precio, !(Number(precio.value) > 0) ? 'Escriba el precio unitario' : ''],
     [proveedor, !proveedor.value ? 'Seleccione el proveedor' : ''],
-    [fecha, !fecha.value ? 'Elija la fecha' : fecha.value > hoy() ? 'La fecha no puede ser futura' : ''],
+    [fecha, !fecha.value ? 'Seleccione la fecha' : fecha.value > new Date().toISOString().slice(0, 10) ? 'La fecha no puede ser futura' : ''],
     [factura, factura.value.trim().length < 3 ? 'Escriba el número de factura' : ''],
   ]);
   if (!ok) return;
