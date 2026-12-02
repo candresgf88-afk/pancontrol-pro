@@ -11,8 +11,8 @@ form.addEventListener('submit', evento => {
   const ok = validar([
     [c('empresa'), v('empresa').length < 3 ? 'Escriba el nombre de la empresa' : repetido ? 'Esa empresa ya está registrada' : ''],
     [c('contacto'), v('contacto').length < 3 ? 'Escriba la persona de contacto' : ''],
-    [c('telefono'), !/^\d{10}$/.test(v('telefono')) ? 'El teléfono debe tener 10 dígitos' : ''],
-    [c('correo'), !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('correo')) ? 'Escriba un correo válido (nombre@empresa.com)' : ''],
+    [c('telefono'), !v('telefono') ? 'Escriba el teléfono' : !/^\d{10}$/.test(v('telefono')) ? 'El teléfono debe tener 10 dígitos' : ''],
+    [c('correo'), !v('correo') ? 'Escriba el correo electrónico' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('correo')) ? 'Escriba un correo válido (nombre@empresa.com)' : ''],
     [c('direccion'), v('direccion').length < 5 ? 'Escriba la dirección' : ''],
     [c('productos'), v('productos').length < 3 ? 'Indique qué productos suministra' : ''],
   ]);
