@@ -31,10 +31,10 @@ form.addEventListener('submit', evento => {
     [campos.nombre, v('nombre').length < 3 ? 'Escriba el nombre (mínimo 3 letras)' : ''],
     [campos.categoria, !v('categoria') ? 'Seleccione una categoría' : ''],
     [campos.unidad, !v('unidad') ? 'Seleccione la unidad' : ''],
-    [campos.stock, v('stock') === '' || Number(v('stock')) < 0 ? 'Escriba un stock de 0 o más' : ''],
-    [campos.precio, v('precio') === '' || Number(v('precio')) <= 0 ? 'Escriba un precio mayor que 0' : ''],
-    [campos.minimo, v('minimo') === '' || min < 0 ? 'Escriba el stock mínimo' : ''],
-    [campos.maximo, v('maximo') === '' ? 'Escriba el stock máximo' : max <= min ? 'El máximo debe ser mayor que el mínimo' : ''],
+    [campos.stock, v('stock') === '' ? 'Escriba el stock inicial' : Number(v('stock')) < 0 ? 'El stock no puede ser negativo' : ''],
+    [campos.precio, v('precio') === '' ? 'Escriba el precio unitario' : Number(v('precio')) <= 0 ? 'El precio debe ser mayor que 0' : ''],
+    [campos.minimo, v('minimo') === '' ? 'Escriba el stock mínimo' : min < 0 ? 'El stock mínimo no puede ser negativo' : ''],
+    [campos.maximo, v('maximo') === '' ? 'Escriba el stock máximo' : max <= 0 ? 'El stock máximo debe ser mayor que 0' : max <= min ? 'El máximo debe ser mayor que el mínimo' : ''],
     [campos.proveedor, !v('proveedor') ? 'Seleccione un proveedor' : ''],
   ]);
   if (!ok) return;

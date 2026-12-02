@@ -46,7 +46,7 @@ form.addEventListener('submit', evento => {
     [insumo, !i ? 'Seleccione el insumo' : ''],
     [cantidad, !(cant > 0) ? 'La cantidad debe ser mayor que 0' : i && cant > i.stock ? `No hay suficiente: disponible ${numero(i.stock)} ${i.unidad}` : ''],
     [motivo, !motivo.value ? 'Seleccione el motivo' : ''],
-    [fecha, !fecha.value ? 'Elija la fecha' : fecha.value > hoy() ? 'La fecha no puede ser futura' : ''],
+    [fecha, !fecha.value ? 'Seleccione la fecha' : fecha.value > new Date().toISOString().slice(0, 10) ? 'La fecha no puede ser futura' : ''],
     [observaciones, exigeObservacion && observaciones.value.trim().length < 5 ? 'Explique la merma o el vencimiento' : ''],
   ]);
   if (!ok) return;
