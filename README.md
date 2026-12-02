@@ -47,7 +47,8 @@ node tests/ejecutar.js
 Cargan el código real de `app/js/` con un `localStorage`/`sessionStorage` simulado y comprueban:
 - el ingreso de los 4 usuarios de ejemplo (aunque se escriban en mayúsculas) y el rechazo de claves falsas,
 - los permisos por rol (RF-20),
-- la integridad de los datos de ejemplo.
+- la integridad de los datos de ejemplo,
+- la accesibilidad básica: enlace «Saltar al contenido» y `role="alert"` en los avisos de error de cada pantalla.
 
 Cada prueba aprobada muestra `✔`; si alguna falla, el comando termina con código 1.
 
