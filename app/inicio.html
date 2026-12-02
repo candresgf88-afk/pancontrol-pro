@@ -10,6 +10,7 @@
   <script src="js/inicio.js" defer></script>
 </head>
 <body data-pantalla="inicio" data-seccion="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Panel del día</h1>
       <p class="rf">RF-03 · El sistema debe mostrar un panel con indicadores del día y los últimos movimientos (HU-02).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>

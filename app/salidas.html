@@ -10,6 +10,7 @@
   <script src="js/salidas.js" defer></script>
 </head>
 <body data-pantalla="salidas" data-seccion="salidas">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Registrar salida</h1>
       <p class="rf">RF-09 · El sistema debe registrar salidas con motivo, impidiendo que el stock quede negativo (HU-06).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -48,27 +49,27 @@
           <div class="campo">
             <label for="insumo">Insumo</label>
             <select id="insumo" name="insumo" aria-describedby="insumo-error"><option value="">Seleccione…</option></select>
-            <p class="campo__error" id="insumo-error"></p>
+            <p class="campo__error" role="alert" id="insumo-error"></p>
           </div>
           <div class="campo">
             <label for="cantidad">Cantidad</label>
             <input id="cantidad" name="cantidad" type="number" aria-describedby="cantidad-error" min="0" step="0.01">
-            <p class="campo__error" id="cantidad-error"></p>
+            <p class="campo__error" role="alert" id="cantidad-error"></p>
           </div>
           <div class="campo">
             <label for="motivo">Motivo</label>
             <select id="motivo" name="motivo" aria-describedby="motivo-error"><option value="">Seleccione…</option><option value="Producción">Producción</option><option value="Merma">Merma</option><option value="Vencimiento">Vencimiento</option><option value="Transferencia">Transferencia</option><option value="Devolución">Devolución</option></select>
-            <p class="campo__error" id="motivo-error"></p>
+            <p class="campo__error" role="alert" id="motivo-error"></p>
           </div>
           <div class="campo">
             <label for="fecha">Fecha</label>
             <input id="fecha" name="fecha" type="date" aria-describedby="fecha-error">
-            <p class="campo__error" id="fecha-error"></p>
+            <p class="campo__error" role="alert" id="fecha-error"></p>
           </div>
           <div class="campo rejilla__completo">
             <label for="observaciones">Observaciones (obligatorio si es merma o vencimiento)</label>
             <textarea id="observaciones" name="observaciones" maxlength="200" aria-describedby="observaciones-error"></textarea>
-            <p class="campo__error" id="observaciones-error"></p>
+            <p class="campo__error" role="alert" id="observaciones-error"></p>
           </div>
           </div>
           <p class="campo__ayuda" id="ayuda-stock" aria-live="polite"></p>

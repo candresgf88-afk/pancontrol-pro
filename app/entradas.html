@@ -10,6 +10,7 @@
   <script src="js/entradas.js" defer></script>
 </head>
 <body data-pantalla="entradas" data-seccion="entradas">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <button type="button" class="btn btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false">Menú</button>
@@ -38,7 +39,7 @@
       </ul>
     </nav>
 
-    <main class="contenido" id="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo" id="titulo">Registrar entrada</h1>
       <p class="rf">RF-08 · El sistema debe registrar entradas de compra que aumenten el stock del insumo (HU-05).</p>
       <p class="mensaje oculto" id="mensaje" role="status"></p>
@@ -48,37 +49,37 @@
           <div class="campo">
             <label for="insumo">Insumo</label>
             <select id="insumo" name="insumo" aria-describedby="insumo-error"><option value="">Seleccione…</option></select>
-            <p class="campo__error" id="insumo-error"></p>
+            <p class="campo__error" role="alert" id="insumo-error"></p>
           </div>
           <div class="campo">
             <label for="cantidad">Cantidad recibida</label>
             <input id="cantidad" name="cantidad" type="number" aria-describedby="cantidad-error" min="0" step="0.01">
-            <p class="campo__error" id="cantidad-error"></p>
+            <p class="campo__error" role="alert" id="cantidad-error"></p>
           </div>
           <div class="campo">
             <label for="precio">Precio unitario (COP)</label>
             <input id="precio" name="precio" type="number" aria-describedby="precio-error" min="0" step="1">
-            <p class="campo__error" id="precio-error"></p>
+            <p class="campo__error" role="alert" id="precio-error"></p>
           </div>
           <div class="campo">
             <label for="proveedor">Proveedor</label>
             <select id="proveedor" name="proveedor" aria-describedby="proveedor-error"><option value="">Seleccione…</option></select>
-            <p class="campo__error" id="proveedor-error"></p>
+            <p class="campo__error" role="alert" id="proveedor-error"></p>
           </div>
           <div class="campo">
             <label for="fecha">Fecha de recepción</label>
             <input id="fecha" name="fecha" type="date" aria-describedby="fecha-error">
-            <p class="campo__error" id="fecha-error"></p>
+            <p class="campo__error" role="alert" id="fecha-error"></p>
           </div>
           <div class="campo">
             <label for="factura">N.º de factura</label>
             <input id="factura" name="factura" type="text" aria-describedby="factura-error" placeholder="Ej.: F-2210" maxlength="20">
-            <p class="campo__error" id="factura-error"></p>
+            <p class="campo__error" role="alert" id="factura-error"></p>
           </div>
           <div class="campo rejilla__completo">
             <label for="observaciones">Observaciones (opcional)</label>
             <textarea id="observaciones" name="observaciones" maxlength="200" aria-describedby="observaciones-error"></textarea>
-            <p class="campo__error" id="observaciones-error"></p>
+            <p class="campo__error" role="alert" id="observaciones-error"></p>
           </div>
           </div>
           <p class="campo__ayuda" id="ayuda-total" aria-live="polite"></p>

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="app">
     <header class="encabezado">
       <a class="marca" href="index.html">Pan<span>Control</span> Pro</a>
@@ -22,7 +23,7 @@
       </ul>
     </nav>
 
-    <main class="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <h1 class="titulo">Guía de componentes y estilos</h1>
       <p class="rf">Todo lo que se ve aquí sale de styles.css. Las pantallas solo usan estas clases (docs/componentes.md).</p>
 
@@ -73,16 +74,20 @@
         </section>
 
         <section class="panel">
+          <h2 class="panel__titulo">Enlace para saltar · .saltar</h2>
+          <p class="campo__ayuda">Primer elemento del body, oculto fuera de pantalla. Se ve al recibir el foco con Tab y lleva a <code>#contenido</code>.</p>
+        </section>
+        <section class="panel">
           <h2 class="panel__titulo">Campo de formulario · .campo</h2>
           <div class="campo">
             <label for="demo-normal">Nombre del insumo</label>
             <input id="demo-normal" type="text" placeholder="Ej.: Harina de maíz">
-            <p class="campo__error"></p>
+            <p class="campo__error" role="alert"></p>
           </div>
           <div class="campo invalido">
             <label for="demo-error">Cantidad (con error)</label>
             <input id="demo-error" type="number" value="0" aria-invalid="true" aria-describedby="demo-error-msg">
-            <p class="campo__error" id="demo-error-msg">La cantidad debe ser mayor que 0</p>
+            <p class="campo__error" role="alert" id="demo-error-msg">La cantidad debe ser mayor que 0</p>
           </div>
           <div class="campo">
             <label for="demo-select">Categoría</label>
