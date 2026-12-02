@@ -140,6 +140,68 @@ prueba('accesibilidad: cada pantalla tiene enlace para saltar y avisos de error 
   }
 });
 
+// Ejecuta un script de formulario con un DOM mínimo simulado y devuelve los mensajes de validación del envío
+function enviarFormulario(archivo, valores) {
+  let alEnviar = null;
+  let mensajes = null;
+  const elemento = id => ({
+    id, value: valores[id] ?? '', textContent: '', innerHTML: '', max: '',
+    addEventListener: (tipo, fn) => { if (tipo === 'submit') alEnviar = fn; },
+    classList: { remove() {} }, reset() {}, focus() {}, querySelectorAll: () => [],
+  });
+  const cache = {};
+  const contexto = {
+    document: { getElementById: id => (cache[id] ||= elemento(id)) },
+    location: { search: '' }, window: { location: {} }, URLSearchParams,
+    cargarDatos: () => datosIniciales(), guardarDatos() {},
+    escapar: t => String(t), pesos: v => String(v), numero: v => String(v), filaVacia: () => '',
+    hoy: () => new Date().toISOString().slice(0, 10),
+    buscarInsumo: (d, c) => d.insumos.find(i => i.codigo === c),
+    buscarProveedor: (d, c) => d.proveedores.find(p => p.codigo === c),
+    mostrarMensaje() {}, sesion: { usuario: 'admin' },
+    validar: reglas => { mensajes = Object.fromEntries(reglas.map(([c, m]) => [c.id, m])); return reglas.every(r => !r[1]); },
+  };
+  vm.createContext(contexto);
+  vm.runInContext(leer(archivo), contexto);
+  // El script puede rellenar campos al cargar (p. ej. la fecha de hoy): se escriben los valores de la prueba después
+  for (const id of Object.keys(valores)) (cache[id] ||= elemento(id)).value = valores[id];
+  alEnviar({ preventDefault() {} });
+  return mensajes;
+}
+
+const diasDesdeHoy = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+
+prueba('validaciones: entradas y salidas rechazan fecha vacía y futura', () => {
+  const base = { insumo: 'INS-001', cantidad: '1', precio: '100', proveedor: 'PRV-01', factura: 'F-001', motivo: 'Producción' };
+  for (const archivo of ['entradas.js', 'salidas.js']) {
+    assert.strictEqual(enviarFormulario(archivo, { ...base, fecha: '' }).fecha, 'Seleccione la fecha', `${archivo}: fecha vacía`);
+    assert.strictEqual(enviarFormulario(archivo, { ...base, fecha: diasDesdeHoy(2) }).fecha, 'La fecha no puede ser futura', `${archivo}: fecha futura`);
+    assert.strictEqual(enviarFormulario(archivo, { ...base, fecha: diasDesdeHoy(0) }).fecha, '', `${archivo}: hoy es válido`);
+    assert.strictEqual(enviarFormulario(archivo, { ...base, fecha: diasDesdeHoy(-5) }).fecha, '', `${archivo}: pasado es válido`);
+  }
+});
+
+prueba('validaciones: formulario de insumo exige números positivos', () => {
+  const m = enviarFormulario('insumo-form.js', { codigo: 'INS-900', nombre: 'Sal', categoria: 'Harinas', unidad: 'Kg', stock: '-1', precio: '0', minimo: '', maximo: '0', proveedor: 'PRV-01' });
+  assert.strictEqual(m.stock, 'El stock no puede ser negativo');
+  assert.strictEqual(m.precio, 'El precio debe ser mayor que 0');
+  assert.strictEqual(m.minimo, 'Escriba el stock mínimo');
+  assert.strictEqual(m.maximo, 'El stock máximo debe ser mayor que 0');
+  const ok = enviarFormulario('insumo-form.js', { codigo: 'INS-900', nombre: 'Sal', categoria: 'Harinas', unidad: 'Kg', stock: '5', precio: '10', minimo: '1', maximo: '9', proveedor: 'PRV-01' });
+  assert.ok(Object.values(ok).every(x => !x), 'un insumo correcto no debe tener errores');
+});
+
+prueba('validaciones: formularios de producto y proveedor piden los campos obligatorios', () => {
+  const p = enviarFormulario('producto-form.js', { codigo: '', nombre: '', categoria: '', costo: '', precio: '-3' });
+  assert.strictEqual(p.codigo, 'Escriba el código');
+  assert.strictEqual(p.costo, 'Escriba el costo');
+  assert.strictEqual(p.precio, 'El precio de venta debe ser mayor que 0');
+  const v = enviarFormulario('proveedor-form.js', { empresa: '', contacto: '', telefono: '', correo: 'x', direccion: '', productos: '' });
+  assert.strictEqual(v.empresa, 'Escriba el nombre de la empresa');
+  assert.strictEqual(v.telefono, 'Escriba el teléfono');
+  assert.match(v.correo, /correo válido/);
+});
+
 // ---- Ejecución ----
 let fallos = 0;
 for (const { mensaje, fn } of pruebas) {
